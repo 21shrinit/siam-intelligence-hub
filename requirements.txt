@@ -1,0 +1,48 @@
+# =============================================================================
+# requirements.txt — pinned dependencies for SIAM Intelligence Hub
+# =============================================================================
+# Install with:
+#   python -m venv .venv
+#   source .venv/bin/activate          (Mac/Linux)
+#   pip install -r requirements.txt
+#
+# Versions are pinned so the project builds the same way on every machine.
+# When upgrading, do it deliberately and re-run the evaluation script to
+# confirm nothing regressed.
+# =============================================================================
+
+# --- Data layer ---------------------------------------------------------------
+pandas==2.2.3                 # DataFrames; the workhorse for all tabular work
+numpy==1.26.4                 # Pinned to <2.0 to stay compatible with scipy/pandas builds
+SQLAlchemy==2.0.35            # ORM-style DB access; LangChain SQL agent uses it
+                              # (pinned <2.0.36 because langchain-community 0.3.7 caps it there)
+# sqlite3 is part of the Python standard library — no install needed
+
+# --- Statistical anomaly detection --------------------------------------------
+scipy==1.13.1                 # Used for z-scores in anomaly_detector.py
+
+# --- LLM orchestration --------------------------------------------------------
+langchain==0.3.7              # Core LangChain (chains, agents, prompts)
+langchain-community==0.3.7    # Community integrations: SQLDatabase, Chroma loaders
+langchain-google-genai==2.0.4 # Gemini wrapper (default provider)
+langchain-openai==0.2.8       # OpenAI wrapper (alternative provider)
+langchain-chroma==0.1.4       # Chroma vector store wrapper (used by RAG)
+
+# --- Vector store -------------------------------------------------------------
+chromadb==0.5.20              # Local embedded vector DB; no server required
+
+# --- Embeddings (local; no API quota) -----------------------------------------
+# We use a local sentence-transformers model for the RAG index instead of the
+# cloud Gemini embeddings endpoint — same quality at small scale, but free and
+# without per-document rate limits.
+langchain-huggingface==0.1.2
+sentence-transformers==3.3.1
+
+# --- Data acquisition ---------------------------------------------------------
+kaggle==1.6.17                # CLI + Python API for downloading the ITSM dataset
+
+# --- Config / env -------------------------------------------------------------
+python-dotenv==1.0.1          # Loads .env into os.environ at startup
+
+# --- Dev / sanity -------------------------------------------------------------
+tabulate==0.9.0               # Pretty CLI tables for evaluation script output

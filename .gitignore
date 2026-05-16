@@ -1,0 +1,72 @@
+# =============================================================================
+# .gitignore for SIAM Service Performance Intelligence Hub
+# =============================================================================
+# What we keep OUT of git:
+#   - secrets (.env)
+#   - downloaded raw data (Kaggle file is large; anyone can re-download it)
+#   - generated processed data (rebuildable from scripts)
+#   - the local virtualenv
+#   - editor/OS junk
+# What we KEEP in git:
+#   - source code (app/, scripts/)
+#   - the .env.example template (no secrets in it)
+#   - evaluation test set + rubric + saved run summary
+#   - README, requirements, Power BI build guide
+# =============================================================================
+
+# --- Secrets ------------------------------------------------------------------
+.env
+.env.local
+*.pem
+*.key
+
+# --- Python -------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# --- Virtual environments -----------------------------------------------------
+.venv/
+venv/
+env/
+
+# --- Data (rebuildable) -------------------------------------------------------
+# We do NOT commit the Kaggle download or the SQLite DB. They are reproducible
+# from scripts/00_download_data.py and scripts/01_build_dataset.py.
+data/raw/*
+data/processed/*
+data/chroma_db/*
+# ...but keep the empty folders so the structure is preserved on clone:
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/chroma_db/.gitkeep
+
+# --- Generated outputs --------------------------------------------------------
+# These are produced by the scripts and consumed by Power BI. Rebuildable.
+output/*.csv
+!output/.gitkeep
+
+# --- Evaluation results (rebuildable) -----------------------------------------
+# The raw per-run CSV is regenerated on every run, so we ignore it. But we
+# DO commit the saved summary + run log so reviewers can see real numbers
+# without having to spend their own free-tier quota.
+evaluation/results/nl_query_results.csv
+!evaluation/results/nl_query_summary.md
+!evaluation/results/nl_query_run_log.txt
+!evaluation/results/.gitkeep
+
+# --- Editor / OS --------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- Jupyter ------------------------------------------------------------------
+.ipynb_checkpoints/
+
+# --- Logs ---------------------------------------------------------------------
+*.log
+logs/
